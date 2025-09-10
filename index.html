@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare Connect Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .pulse-urgent { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .slide-up { animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .notification { animation: slideDown 0.3s ease-out; }
+        @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .typing-indicator { animation: typing 1.5s infinite; }
+        @keyframes typing { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.3; } }
+        .health-card { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .doctor-card { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .pharmacy-card { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-xl sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-md mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-bold">H</span>
+                    </div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">HealthCare Pro</h1>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <button onclick="showPatientDashboard()" class="text-xs bg-gradient-to-r from-blue-500 to-blue-600 text-white px-2 py-1 rounded-full hover:from-blue-600 hover:to-blue-700 transition-all" data-translate="start-consultation-nav">
+                        🩺
+                    </button>
+                    <button onclick="showPhoneAccess()" class="text-xs bg-gradient-to-r from-green-500 to-green-600 text-white px-2 py-1 rounded-full hover:from-green-600 hover:to-green-700 transition-all" data-translate="phone-access-nav">
+                        📱
+                    </button>
+                    <button onclick="showPatientLogin()" class="text-xs bg-gradient-to-r from-gray-500 to-gray-600 text-white px-2 py-1 rounded-full hover:from-gray-600 hover:to-gray-700 transition-all" data-translate="patient-login-nav">
+                        👤
+                    </button>
+                    <button onclick="showPatientRegistration()" class="text-xs bg-gradient-to-r from-purple-500 to-purple-600 text-white px-2 py-1 rounded-full hover:from-purple-600 hover:to-purple-700 transition-all" data-translate="register-nav">
+                        📝
+                    </button>
+                    <button onclick="showDoctorLogin()" class="text-xs bg-gradient-to-r from-orange-500 to-orange-600 text-white px-2 py-1 rounded-full hover:from-orange-600 hover:to-orange-700 transition-all" data-translate="doctor-login-nav">
+                        👨‍⚕️
+                    </button>
+                    <button onclick="showDispensaryLogin()" class="text-xs bg-gradient-to-r from-teal-500 to-teal-600 text-white px-2 py-1 rounded-full hover:from-teal-600 hover:to-teal-700 transition-all" data-translate="dispensary-login-nav">
+                        🏪
+                    </button>
+                    <button id="translate-btn" onclick="toggleLanguage()" class="text-xs bg-gradient-to-r from-indigo-500 to-indigo-600 text-white px-2 py-1 rounded-full hover:from-indigo-600 hover:to-indigo-700 transition-all">
+                        🌐
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-md mx-auto p-4">
+        <!-- Patient Registration -->
+        <div id="patient-registration" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">📝</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2" data-translate="patient-registration">Patient Registration</h3>
+                    <p class="text-gray-600 text-sm" data-translate="registration-subtitle">Join our healthcare community</p>
+                </div>
+                <form onsubmit="registerPatient(event)" class="space-y-4">
+                    <div class="relative">
+                        <input type="text" id="reg-name" data-translate-placeholder="full-name" placeholder="Full Name" required class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">👤</span>
+                    </div>
+                    <div class="relative">
+                        <input type="tel" id="reg-phone" data-translate-placeholder="phone-number" placeholder="Phone Number" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">📱</span>
+                    </div>
+                    <div class="relative">
+                        <input type="email" id="reg-email" data-translate-placeholder="email-address" placeholder="Email Address" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">📧</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="relative">
+                            <input type="number" id="reg-age" data-translate-placeholder="age" placeholder="Age" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                            <span class="absolute left-3 top-4 text-gray-400">🎂</span>
+                        </div>
+                        <select id="reg-gender" required class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                            <option value="" data-translate="select-gender">Gender</option>
+                            <option value="male" data-translate="male">Male</option>
+                            <option value="female" data-translate="female">Female</option>
+                            <option value="other" data-translate="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="reg-password" data-translate-placeholder="create-password" placeholder="Create Password" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">🔒</span>
+                    </div>
+                    <div class="flex space-x-3 mt-8">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transition-all transform hover:scale-105" data-translate="register">Register</button>
+                        <button type="button" onclick="showPatientDashboard()" class="flex-1 bg-gray-100 text-gray-700 py-4 rounded-xl font-semibold hover:bg-gray-200 transition-all" data-translate="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Patient Login -->
+        <div id="patient-login" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">👤</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2" data-translate="patient-login">Patient Login</h3>
+                    <p class="text-gray-600 text-sm" data-translate="login-subtitle">Welcome back to your health journey</p>
+                </div>
+                <form onsubmit="loginPatient(event)" class="space-y-4">
+                    <div class="relative">
+                        <input type="email" id="login-email" data-translate-placeholder="email-address" placeholder="Email Address" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">📧</span>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="login-password" data-translate-placeholder="password" placeholder="Password" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">🔒</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-600" data-translate="remember-me">Remember me</span>
+                        </label>
+                        <a href="#" class="text-blue-600 hover:text-blue-800" data-translate="forgot-password">Forgot password?</a>
+                    </div>
+                    <div class="flex space-x-3 mt-8">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-4 rounded-xl font-semibold hover:from-blue-600 hover:to-cyan-600 transition-all transform hover:scale-105" data-translate="login">Login</button>
+                        <button type="button" onclick="showPatientDashboard()" class="flex-1 bg-gray-100 text-gray-700 py-4 rounded-xl font-semibold hover:bg-gray-200 transition-all" data-translate="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Phone Access -->
+        <div id="phone-access" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">📱</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2" data-translate="phone-access-title">Quick Phone Access</h3>
+                    <p class="text-gray-600 text-sm" data-translate="phone-access-info">Access your health records instantly with your phone number</p>
+                </div>
+                <form onsubmit="accessWithPhone(event)" class="space-y-4">
+                    <div class="relative">
+                        <input type="tel" id="phone-access-number" data-translate-placeholder="enter-phone" placeholder="Enter your phone number" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">📱</span>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+                        <div class="flex items-center">
+                            <span class="text-green-500 mr-2">🔒</span>
+                            <p class="text-sm text-green-700" data-translate="phone-security">Your phone number is encrypted and secure</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 mt-8">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-green-500 to-emerald-500 text-white py-4 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-105" data-translate="access-dashboard">Access Dashboard</button>
+                        <button type="button" onclick="showPatientDashboard()" class="flex-1 bg-gray-100 text-gray-700 py-4 rounded-xl font-semibold hover:bg-gray-200 transition-all" data-translate="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Doctor Login -->
+        <div id="doctor-login" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">👨‍⚕️</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2" data-translate="doctor-login">Doctor Portal</h3>
+                    <p class="text-gray-600 text-sm" data-translate="doctor-login-subtitle">Secure access for medical professionals</p>
+                </div>
+                <form onsubmit="loginDoctor(event)" class="space-y-4">
+                    <div class="relative">
+                        <input type="email" id="doctor-email" data-translate-placeholder="email-address" placeholder="Email Address" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">📧</span>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="doctor-password" data-translate-placeholder="password" placeholder="Password" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">🔒</span>
+                    </div>
+                    <select id="doctor-type" required class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+                        <option value="" data-translate="select-doctor-type">Select Doctor Level</option>
+                        <option value="junior" data-translate="junior-doctor">Junior Doctor</option>
+                        <option value="senior" data-translate="senior-doctor">Senior Doctor</option>
+                    </select>
+                    <div class="flex space-x-3 mt-8">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white py-4 rounded-xl font-semibold hover:from-orange-600 hover:to-red-600 transition-all transform hover:scale-105" data-translate="login">Login</button>
+                        <button type="button" onclick="showPatientDashboard()" class="flex-1 bg-gray-100 text-gray-700 py-4 rounded-xl font-semibold hover:bg-gray-200 transition-all" data-translate="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dispensary Login -->
+        <div id="dispensary-login" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">🏪</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2" data-translate="dispensary-login">Pharmacy Portal</h3>
+                    <p class="text-gray-600 text-sm" data-translate="dispensary-login-subtitle">Medicine dispensing and inventory management</p>
+                </div>
+                <form onsubmit="loginDispensary(event)" class="space-y-4">
+                    <div class="relative">
+                        <input type="email" id="dispensary-email" data-translate-placeholder="email-address" placeholder="Email Address" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">📧</span>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="dispensary-password" data-translate-placeholder="password" placeholder="Password" required class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+                        <span class="absolute left-3 top-4 text-gray-400">🔒</span>
+                    </div>
+                    <div class="flex space-x-3 mt-8">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-4 rounded-xl font-semibold hover:from-teal-600 hover:to-cyan-600 transition-all transform hover:scale-105" data-translate="login">Login</button>
+                        <button type="button" onclick="showPatientDashboard()" class="flex-1 bg-gray-100 text-gray-700 py-4 rounded-xl font-semibold hover:bg-gray-200 transition-all" data-translate="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Patient Dashboard -->
+        <div id="patient-dashboard" class="fade-in">
+            <!-- Welcome Header -->
+            <div class="text-center mb-6">
+                <div class="health-card rounded-2xl p-6 text-white shadow-xl">
+                    <h2 class="text-2xl font-bold mb-2">
+                        <span data-translate="welcome">Welcome</span>, <span id="patient-name">Patient</span>! 👋
+                    </h2>
+                    <p class="opacity-90" data-translate="how-help">How can we help you today?</p>
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold" id="health-score">98</div>
+                            <div class="text-xs opacity-75" data-translate="health-score">Health Score</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold" id="consultations-count">0</div>
+                            <div class="text-xs opacity-75" data-translate="consultations">Consultations</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold" id="prescriptions-count">0</div>
+                            <div class="text-xs opacity-75" data-translate="prescriptions">Prescriptions</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="guest-info" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-4 mt-4">
+                    <div class="flex items-center">
+                        <span class="text-blue-500 mr-2">🔓</span>
+                        <p class="text-sm text-blue-700" data-translate="guest-mode">Guest Mode: You can use all features. For saved history, please register or login.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Call Button -->
+            <div class="mb-6">
+                <button onclick="initiateCall()" class="w-full bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white py-6 px-6 rounded-2xl text-xl font-bold shadow-xl pulse-urgent transform hover:scale-105 transition-all">
+                    <div class="flex items-center justify-center">
+                        <span class="text-3xl mr-3">🚨</span>
+                        <div>
+                            <div data-translate="emergency-call">EMERGENCY CALL</div>
+                            <div class="text-sm font-normal opacity-90 mt-1" data-translate="connect-support">Connect to support immediately</div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <button onclick="showChatbot()" class="card-hover bg-gradient-to-br from-blue-500 to-purple-600 text-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-3">💬</div>
+                    <div class="font-semibold text-lg" data-translate="chatbot">AI Assistant</div>
+                    <div class="text-xs mt-2 opacity-80" data-translate="quick-consultation">Smart health consultation</div>
+                </button>
+                <button onclick="showVoiceInput()" class="card-hover bg-gradient-to-br from-green-500 to-teal-600 text-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-3">🎤</div>
+                    <div class="font-semibold text-lg" data-translate="voice-input">Voice Care</div>
+                    <div class="text-xs mt-2 opacity-80" data-translate="speak-symptoms">Speak your symptoms</div>
+                </button>
+            </div>
+
+            <!-- Additional Features -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <button onclick="showSymptomChecker()" class="card-hover bg-gradient-to-br from-purple-500 to-pink-600 text-white p-4 rounded-2xl text-center shadow-lg">
+                    <div class="text-3xl mb-2">🔍</div>
+                    <div class="font-semibold" data-translate="symptom-checker">Symptom Checker</div>
+                    <div class="text-xs mt-1 opacity-80" data-translate="check-symptoms">AI-powered diagnosis</div>
+                </button>
+                <button onclick="showHealthTracker()" class="card-hover bg-gradient-to-br from-orange-500 to-red-600 text-white p-4 rounded-2xl text-center shadow-lg">
+                    <div class="text-3xl mb-2">📊</div>
+                    <div class="font-semibold" data-translate="health-tracker">Health Tracker</div>
+                    <div class="text-xs mt-1 opacity-80" data-translate="track-vitals">Monitor your vitals</div>
+                </button>
+            </div>
+
+            <div class="space-y-4 mb-6">
+                <button onclick="showManualForm()" class="w-full card-hover bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg">
+                    <span class="text-xl mr-2">📝</span>
+                    <span data-translate="manual-form">Detailed Medical Form</span>
+                </button>
+                <button onclick="showAppointmentBooking()" class="w-full card-hover bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg">
+                    <span class="text-xl mr-2">📅</span>
+                    <span data-translate="book-appointment">Book Appointment</span>
+                </button>
+                <button onclick="showUrgencySelector()" class="w-full card-hover bg-gradient-to-r from-orange-500 to-red-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg">
+                    <span class="text-xl mr-2">🚨</span>
+                    <span data-translate="serious-case">Report Urgent Case</span>
+                </button>
+            </div>
+
+            <!-- Health Dashboard Cards -->
+            <div class="space-y-4">
+                <!-- My Prescriptions -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-gray-800 flex items-center">
+                            <span class="text-2xl mr-2">💊</span>
+                            <span data-translate="my-prescriptions-patient">My Prescriptions</span>
+                        </h3>
+                        <button onclick="checkMedicineAvailability()" class="text-blue-600 text-sm hover:text-blue-800" data-translate="check-availability">Check Availability</button>
+                    </div>
+                    <div id="patient-prescriptions" class="space-y-3">
+                        <div class="text-gray-500 text-center py-6 bg-gray-50 rounded-xl" data-translate="no-prescriptions">No prescriptions yet</div>
+                    </div>
+                </div>
+
+                <!-- Recent Consultations -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="text-2xl mr-2">📋</span>
+                        <span data-translate="recent-consultations">Recent Consultations</span>
+                    </h3>
+                    <div id="consultation-history" class="space-y-3">
+                        <div class="text-gray-500 text-center py-6 bg-gray-50 rounded-xl" data-translate="no-consultations">No previous consultations</div>
+                    </div>
+                </div>
+
+                <!-- Health Tips -->
+                <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-4 flex items-center">
+                        <span class="text-2xl mr-2">💡</span>
+                        <span data-translate="health-tips">Daily Health Tips</span>
+                    </h3>
+                    <div id="health-tips" class="space-y-2">
+                        <div class="bg-white p-3 rounded-xl border border-gray-200">
+                            <p class="text-sm text-gray-700" data-translate="tip-hydration">💧 Drink at least 8 glasses of water daily for optimal health</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="logout()" class="w-full text-gray-500 py-4 mt-8 hover:text-gray-700 transition-all" data-translate="logout">🚪 Logout</button>
+        </div>
+
+        <!-- Symptom Checker -->
+        <div id="symptom-checker-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">🔍</span>
+                            <span data-translate="symptom-checker">AI Symptom Checker</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm mt-1" data-translate="symptom-checker-subtitle">Get instant health insights</p>
+                    </div>
+                    <button onclick="showPatientDashboard()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="select-symptoms">Select your symptoms:</label>
+                        <div class="grid grid-cols-2 gap-2" id="symptom-options">
+                            <button onclick="toggleSymptom('headache')" class="symptom-btn p-3 border border-gray-200 rounded-xl text-sm hover:bg-blue-50 hover:border-blue-300 transition-all">🤕 Headache</button>
+                            <button onclick="toggleSymptom('fever')" class="symptom-btn p-3 border border-gray-200 rounded-xl text-sm hover:bg-blue-50 hover:border-blue-300 transition-all">🌡️ Fever</button>
+                            <button onclick="toggleSymptom('cough')" class="symptom-btn p-3 border border-gray-200 rounded-xl text-sm hover:bg-blue-50 hover:border-blue-300 transition-all">😷 Cough</button>
+                            <button onclick="toggleSymptom('fatigue')" class="symptom-btn p-3 border border-gray-200 rounded-xl text-sm hover:bg-blue-50 hover:border-blue-300 transition-all">😴 Fatigue</button>
+                            <button onclick="toggleSymptom('nausea')" class="symptom-btn p-3 border border-gray-200 rounded-xl text-sm hover:bg-blue-50 hover:border-blue-300 transition-all">🤢 Nausea</button>
+                            <button onclick="toggleSymptom('pain')" class="symptom-btn p-3 border border-gray-200 rounded-xl text-sm hover:bg-blue-50 hover:border-blue-300 transition-all">⚡ Body Pain</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="duration">How long have you had these symptoms?</label>
+                        <select id="symptom-duration" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500">
+                            <option value="">Select duration</option>
+                            <option value="hours">Few hours</option>
+                            <option value="1-2days">1-2 days</option>
+                            <option value="3-7days">3-7 days</option>
+                            <option value="week+">More than a week</option>
+                        </select>
+                    </div>
+                    
+                    <div id="symptom-results" class="hidden bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-xl border border-blue-200">
+                        <h4 class="font-semibold text-blue-800 mb-2" data-translate="ai-analysis">AI Analysis Results:</h4>
+                        <div id="symptom-analysis" class="text-sm text-gray-700"></div>
+                    </div>
+                    
+                    <button onclick="analyzeSymptoms()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transition-all transform hover:scale-105" data-translate="analyze-symptoms">
+                        Analyze Symptoms
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tracker -->
+        <div id="health-tracker-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">📊</span>
+                            <span data-translate="health-tracker">Health Tracker</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm mt-1" data-translate="track-vitals-subtitle">Monitor your daily health metrics</p>
+                    </div>
+                    <button onclick="showPatientDashboard()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Vital Signs Input -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                            <label class="block text-sm font-semibold text-red-700 mb-2">Blood Pressure</label>
+                            <div class="flex space-x-2">
+                                <input type="number" id="bp-systolic" placeholder="120" class="w-full p-2 border border-red-200 rounded-lg text-sm">
+                                <span class="text-red-600 font-bold">/</span>
+                                <input type="number" id="bp-diastolic" placeholder="80" class="w-full p-2 border border-red-200 rounded-lg text-sm">
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <label class="block text-sm font-semibold text-blue-700 mb-2">Heart Rate (BPM)</label>
+                            <input type="number" id="heart-rate" placeholder="72" class="w-full p-2 border border-blue-200 rounded-lg text-sm">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+                            <label class="block text-sm font-semibold text-green-700 mb-2">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="70" class="w-full p-2 border border-green-200 rounded-lg text-sm">
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                            <label class="block text-sm font-semibold text-yellow-700 mb-2">Temperature (°C)</label>
+                            <input type="number" id="temperature" placeholder="36.5" step="0.1" class="w-full p-2 border border-yellow-200 rounded-lg text-sm">
+                        </div>
+                    </div>
+                    
+                    <!-- Health Metrics Display -->
+                    <div id="health-metrics" class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-xl border border-purple-200">
+                        <h4 class="font-semibold text-purple-800 mb-3" data-translate="todays-metrics">Today's Health Metrics</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-red-600" id="display-bp">--/--</div>
+                                <div class="text-gray-600">Blood Pressure</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-blue-600" id="display-hr">--</div>
+                                <div class="text-gray-600">Heart Rate</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-600" id="display-weight">--</div>
+                                <div class="text-gray-600">Weight (kg)</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-yellow-600" id="display-temp">--</div>
+                                <div class="text-gray-600">Temperature</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="saveHealthMetrics()" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-4 rounded-xl font-semibold hover:from-orange-600 hover:to-red-600 transition-all transform hover:scale-105" data-translate="save-metrics">
+                        Save Health Metrics
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointment Booking -->
+        <div id="appointment-booking-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">📅</span>
+                            <span data-translate="book-appointment">Book Appointment</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm mt-1" data-translate="appointment-subtitle">Schedule your consultation</p>
+                    </div>
+                    <button onclick="showPatientDashboard()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <form onsubmit="bookAppointment(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="select-doctor">Select Doctor:</label>
+                        <select id="appointment-doctor" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+                            <option value="">Choose a doctor</option>
+                            <option value="dr-smith">Dr. Smith - General Medicine</option>
+                            <option value="dr-johnson">Dr. Johnson - Cardiology</option>
+                            <option value="dr-brown">Dr. Brown - Pediatrics</option>
+                            <option value="dr-davis">Dr. Davis - Dermatology</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="select-date">Date:</label>
+                            <input type="date" id="appointment-date" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="select-time">Time:</label>
+                            <select id="appointment-time" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select time</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="appointment-type">Appointment Type:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-blue-50 cursor-pointer">
+                                <input type="radio" name="appointment-type" value="video" class="mr-2">
+                                <span class="text-sm">📹 Video Call</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-blue-50 cursor-pointer">
+                                <input type="radio" name="appointment-type" value="in-person" class="mr-2">
+                                <span class="text-sm">🏥 In-Person</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="reason-visit">Reason for visit:</label>
+                        <textarea id="appointment-reason" rows="3" placeholder="Describe your health concern..." class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-4 rounded-xl font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all transform hover:scale-105" data-translate="confirm-appointment">
+                        Confirm Appointment
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Enhanced Chatbot Interface -->
+        <div id="chatbot-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-100 h-96">
+                <div class="flex justify-between items-center p-4 border-b border-gray-200">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-white text-lg">🤖</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800" data-translate="medical-assistant">AI Medical Assistant</h3>
+                            <div class="text-xs text-green-600 flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-1"></span>
+                                <span data-translate="online">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="showPatientDashboard()" class="text-gray-500 hover:text-gray-700 text-xl">✕</button>
+                </div>
+                <div id="chat-messages" class="h-64 overflow-y-auto p-4 space-y-3 bg-gray-50">
+                    <div class="bg-blue-100 p-3 rounded-2xl rounded-tl-sm max-w-xs">
+                        <div class="flex items-center mb-1">
+                            <span class="text-xs text-blue-600 font-semibold">AI Assistant</span>
+                        </div>
+                        <p class="text-sm text-gray-800" data-translate="chatbot-greeting">Hello! I'm here to help you with your medical concerns. First, let me collect some basic information. What is your name?</p>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <input type="text" id="chat-input" data-translate-placeholder="type-your-response" placeholder="Type your response..." class="flex-1 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <button onclick="sendChatMessage()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all">
+                            <span data-translate="send">Send</span>
+                        </button>
+                    </div>
+                    <div id="typing-indicator" class="hidden mt-2">
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <div class="typing-indicator mr-2">💭</div>
+                            <span data-translate="ai-typing">AI is typing...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Voice Input Interface -->
+        <div id="voice-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 text-center border border-gray-100">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 flex items-center justify-center">
+                        <span class="text-3xl mr-3">🎤</span>
+                        <span data-translate="voice-input">Voice Assistant</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm" data-translate="voice-subtitle">Speak naturally about your health concerns</p>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center shadow-lg" id="voice-animation">
+                        <div class="text-6xl" id="voice-icon">🎤</div>
+                    </div>
+                    <p class="text-gray-600 mb-6" id="voice-instruction" data-translate="voice-instruction-details">Please provide your name, age, mobile number, and then describe your symptoms clearly</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <button id="voice-btn" onclick="toggleVoiceRecording()" class="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white py-4 px-8 rounded-full text-lg font-semibold mb-4 transform hover:scale-105 transition-all">
+                        <span data-translate="start-recording">🎤 Start Recording</span>
+                    </button>
+                    
+                    <div id="voice-text" class="bg-gray-50 p-4 rounded-xl min-h-20 text-left hidden border border-gray-200">
+                        <div class="flex items-center mb-2">
+                            <span class="text-green-500 mr-2">🎯</span>
+                            <strong class="text-gray-700" data-translate="transcribed">Transcribed Text:</strong>
+                        </div>
+                        <div id="transcribed-content" class="text-gray-800"></div>
+                    </div>
+                    
+                    <div class="flex space-x-3 mt-6">
+                        <button onclick="submitVoiceInput()" class="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-purple-700 transition-all" data-translate="submit">Submit</button>
+                        <button onclick="showPatientDashboard()" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all" data-translate="cancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Manual Form -->
+        <div id="manual-form-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">📝</span>
+                            <span data-translate="medical-form">Detailed Medical Form</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm mt-1" data-translate="form-subtitle">Comprehensive health assessment</p>
+                    </div>
+                    <button onclick="showPatientDashboard()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <form onsubmit="submitManualForm(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="primary-symptoms">Primary Symptoms:</label>
+                        <textarea id="symptoms" data-translate-placeholder="describe-symptoms-detail" placeholder="Describe your symptoms in detail..." rows="4" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500"></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="symptom-duration">Duration:</label>
+                            <input type="text" id="duration" data-translate-placeholder="symptom-duration" placeholder="How long have you had these symptoms?" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="severity-level">Severity:</label>
+                            <select id="severity" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500">
+                                <option value="" data-translate="select-severity">Select severity level</option>
+                                <option value="mild" data-translate="mild">Mild (1-3)</option>
+                                <option value="moderate" data-translate="moderate">Moderate (4-6)</option>
+                                <option value="severe" data-translate="severe">Severe (7-10)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="medical-history">Medical History:</label>
+                        <textarea id="medical-history" data-translate-placeholder="medical-history" placeholder="Any relevant medical history, allergies, or chronic conditions..." rows="3" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="current-medications">Current Medications:</label>
+                        <input type="text" id="current-medications" data-translate-placeholder="current-medications" placeholder="List any medications you're currently taking" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="lifestyle-factors">Lifestyle Factors:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex items-center p-2 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="lifestyle" value="smoking" class="mr-2">
+                                <span class="text-sm">🚬 Smoking</span>
+                            </label>
+                            <label class="flex items-center p-2 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="lifestyle" value="alcohol" class="mr-2">
+                                <span class="text-sm">🍷 Alcohol</span>
+                            </label>
+                            <label class="flex items-center p-2 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="lifestyle" value="exercise" class="mr-2">
+                                <span class="text-sm">🏃 Regular Exercise</span>
+                            </label>
+                            <label class="flex items-center p-2 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" name="lifestyle" value="stress" class="mr-2">
+                                <span class="text-sm">😰 High Stress</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3 mt-8">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transition-all transform hover:scale-105" data-translate="submit-form">Submit Form</button>
+                        <button type="button" onclick="showPatientDashboard()" class="flex-1 bg-gray-100 text-gray-700 py-4 rounded-xl font-semibold hover:bg-gray-200 transition-all" data-translate="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Urgency Selector -->
+        <div id="urgency-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 flex items-center justify-center">
+                        <span class="text-3xl mr-3">🚨</span>
+                        <span data-translate="urgency-level">Emergency Assessment</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm" data-translate="urgency-subtitle">Select the urgency level of your medical situation</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <button onclick="handleUrgentCase('serious')" class="w-full bg-gradient-to-r from-orange-400 to-orange-600 hover:from-orange-500 hover:to-orange-700 text-white py-6 px-6 rounded-2xl text-left shadow-lg transform hover:scale-105 transition-all">
+                        <div class="flex items-center">
+                            <span class="text-4xl mr-4">🟡</span>
+                            <div>
+                                <div class="font-bold text-lg" data-translate="serious-case-btn">Serious Case</div>
+                                <div class="text-sm mt-1 opacity-90" data-translate="doctor-response-1hr">Doctor will respond within 1 hour</div>
+                                <div class="text-xs mt-1 opacity-75">Non-life threatening but requires prompt attention</div>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button onclick="handleUrgentCase('emergency')" class="w-full bg-gradient-to-r from-red-500 to-red-700 hover:from-red-600 hover:to-red-800 text-white py-6 px-6 rounded-2xl text-left shadow-lg transform hover:scale-105 transition-all">
+                        <div class="flex items-center">
+                            <span class="text-4xl mr-4">🔴</span>
+                            <div>
+                                <div class="font-bold text-lg" data-translate="emergency-hospital">Life-Threatening Emergency</div>
+                                <div class="text-sm mt-1 opacity-90" data-translate="hospital-prep">Immediate hospital preparation & emergency call</div>
+                                <div class="text-xs mt-1 opacity-75">Chest pain, difficulty breathing, severe injury</div>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button onclick="handleUrgentCase('routine')" class="w-full bg-gradient-to-r from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white py-6 px-6 rounded-2xl text-left shadow-lg transform hover:scale-105 transition-all">
+                        <div class="flex items-center">
+                            <span class="text-4xl mr-4">🟢</span>
+                            <div>
+                                <div class="font-bold text-lg" data-translate="routine-case">Routine Consultation</div>
+                                <div class="text-sm mt-1 opacity-90" data-translate="routine-response">Standard appointment scheduling</div>
+                                <div class="text-xs mt-1 opacity-75">General health questions, follow-ups</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+                
+                <button onclick="showPatientDashboard()" class="w-full text-gray-500 py-4 mt-6 hover:text-gray-700 transition-all" data-translate="back">← Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- All other screens remain the same but with enhanced styling... -->
+        <!-- For brevity, I'll include the key modals and screens -->
+
+        <!-- Doctor Dashboard -->
+        <div id="doctor-dashboard" class="hidden fade-in">
+            <!-- Doctor Header -->
+            <div class="text-center mb-6">
+                <div class="doctor-card rounded-2xl p-6 text-white shadow-xl">
+                    <h2 class="text-2xl font-bold mb-2">
+                        <span data-translate="welcome">Welcome</span>, <span id="doctor-name">Dr. Smith</span>! 👨‍⚕️
+                    </h2>
+                    <p class="opacity-90" data-translate="doctor-portal-subtitle">Medical Professional Portal</p>
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold" id="pending-patients">0</div>
+                            <div class="text-xs opacity-75" data-translate="pending-patients">Pending Patients</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold" id="consultations-today">0</div>
+                            <div class="text-xs opacity-75" data-translate="consultations-today">Today's Consultations</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold" id="prescriptions-written">0</div>
+                            <div class="text-xs opacity-75" data-translate="prescriptions-written">Prescriptions Written</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions for Doctor -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <button onclick="showPatientQueue()" class="card-hover bg-gradient-to-br from-blue-500 to-purple-600 text-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-3">👥</div>
+                    <div class="font-semibold text-lg" data-translate="patient-queue">Patient Queue</div>
+                    <div class="text-xs mt-2 opacity-80" data-translate="view-waiting-patients">View waiting patients</div>
+                </button>
+                <button onclick="showPrescriptionWriter()" class="card-hover bg-gradient-to-br from-green-500 to-teal-600 text-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-3">💊</div>
+                    <div class="font-semibold text-lg" data-translate="write-prescription">Write Prescription</div>
+                    <div class="text-xs mt-2 opacity-80" data-translate="create-prescriptions">Create new prescriptions</div>
+                </button>
+            </div>
+
+            <!-- Doctor Features -->
+            <div class="space-y-4 mb-6">
+                <button onclick="showConsultationHistory()" class="w-full card-hover bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg">
+                    <span class="text-xl mr-2">📋</span>
+                    <span data-translate="consultation-history">Consultation History</span>
+                </button>
+                <button onclick="showPatientRecords()" class="w-full card-hover bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg">
+                    <span class="text-xl mr-2">📁</span>
+                    <span data-translate="patient-records">Patient Records</span>
+                </button>
+                <button onclick="showMedicalLibrary()" class="w-full card-hover bg-gradient-to-r from-orange-500 to-red-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg">
+                    <span class="text-xl mr-2">📚</span>
+                    <span data-translate="medical-library">Medical Library</span>
+                </button>
+            </div>
+
+            <!-- Patient Queue Preview -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-gray-800 flex items-center">
+                        <span class="text-2xl mr-2">⏰</span>
+                        <span data-translate="urgent-cases">Urgent Cases</span>
+                    </h3>
+                    <button onclick="showPatientQueue()" class="text-blue-600 text-sm hover:text-blue-800" data-translate="view-all">View All</button>
+                </div>
+                <div id="urgent-patients-preview" class="space-y-3">
+                    <div class="text-gray-500 text-center py-6 bg-gray-50 rounded-xl" data-translate="no-urgent-cases">No urgent cases at the moment</div>
+                </div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <h3 class="font-bold text-gray-800 mb-4 flex items-center">
+                    <span class="text-2xl mr-2">📅</span>
+                    <span data-translate="todays-schedule">Today's Schedule</span>
+                </h3>
+                <div id="doctor-schedule" class="space-y-3">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <div class="font-semibold text-blue-800">09:00 AM - General Consultation</div>
+                                <div class="text-sm text-gray-600">Available for walk-in patients</div>
+                            </div>
+                            <div class="text-blue-600 text-sm">Available</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="logout()" class="w-full text-gray-500 py-4 mt-8 hover:text-gray-700 transition-all" data-translate="logout">🚪 Logout</button>
+        </div>
+
+        <!-- Patient Queue Screen -->
+        <div id="patient-queue-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">👥</span>
+                            <span data-translate="patient-queue">Patient Queue</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm mt-1" data-translate="queue-subtitle">Manage waiting patients</p>
+                    </div>
+                    <button onclick="showDoctorDashboard()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="flex space-x-2">
+                        <button onclick="filterQueue('all')" class="queue-filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-blue-100 text-blue-700">All</button>
+                        <button onclick="filterQueue('emergency')" class="queue-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gray-100 text-gray-700">Emergency</button>
+                        <button onclick="filterQueue('urgent')" class="queue-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gray-100 text-gray-700">Urgent</button>
+                        <button onclick="filterQueue('normal')" class="queue-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gray-100 text-gray-700">Normal</button>
+                    </div>
+                </div>
+                
+                <div id="patient-queue-list" class="space-y-4 max-h-96 overflow-y-auto">
+                    <!-- Patient queue items will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Prescription Writer Screen -->
+        <div id="prescription-writer-screen" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">💊</span>
+                            <span data-translate="write-prescription">Write Prescription</span>
+                        </h3>
+                        <p class="text-gray-600 text-sm mt-1" data-translate="prescription-subtitle">Create new prescription for patient</p>
+                    </div>
+                    <button onclick="showDoctorDashboard()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <form onsubmit="writePrescription(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="select-patient">Select Patient:</label>
+                        <select id="prescription-patient" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500">
+                            <option value="">Choose a patient</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="medication-name">Medication:</label>
+                            <input type="text" id="medication-name" placeholder="e.g., Paracetamol" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="dosage">Dosage:</label>
+                            <input type="text" id="medication-dosage" placeholder="e.g., 500mg" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="frequency">Frequency:</label>
+                            <select id="medication-frequency" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500">
+                                <option value="">Select frequency</option>
+                                <option value="Once daily">Once daily</option>
+                                <option value="Twice daily">Twice daily</option>
+                                <option value="3 times daily">3 times daily</option>
+                                <option value="4 times daily">4 times daily</option>
+                                <option value="As needed">As needed</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="duration-days">Duration (days):</label>
+                            <input type="number" id="medication-duration" placeholder="7" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-translate="instructions">Special Instructions:</label>
+                        <textarea id="medication-instructions" rows="3" placeholder="Take after meals, avoid alcohol, etc." class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500"></textarea>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+                        <div class="flex items-center">
+                            <span class="text-yellow-500 mr-2">⚠️</span>
+                            <p class="text-sm text-yellow-700" data-translate="prescription-warning">Please verify patient allergies and drug interactions before prescribing</p>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-teal-500 text-white py-4 rounded-xl font-semibold hover:from-green-600 hover:to-teal-600 transition-all transform hover:scale-105" data-translate="create-prescription">
+                        Create Prescription
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status-message" class="hidden fixed top-20 left-1/2 transform -translate-x-1/2 px-6 py-4 rounded-2xl shadow-2xl z-50 notification border">
+            <div class="flex items-center">
+                <span id="status-icon" class="mr-2 text-xl"></span>
+                <span id="status-text">Message will appear here</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let currentUserType = null;
+        let doctorType = null;
+        let isRecording = false;
+        let patients = [];
+        let consultations = [];
+        let prescriptions = [];
+        let escalatedCases = [];
+        let currentPatient = null;
+        let currentLanguage = 'en';
+        let prescriptionLibrary = [];
+        let pendingPrescriptions = [];
+        let dispensedMedicines = [];
+        let medicineInventory = [];
+        let patientPrescriptions = [];
+        let selectedSymptoms = [];
+        let healthMetrics = {};
+        let appointments = [];
+
+        // Enhanced translation data
+        const translations = {
+            en: {
+                'welcome-title': 'Welcome to HealthCare Connect Pro',
+                'welcome-subtitle': 'Your health, our priority. Get medical assistance anytime, anywhere.',
+                'patient-registration': 'Patient Registration',
+                'registration-subtitle': 'Join our healthcare community',
+                'login-subtitle': 'Welcome back to your health journey',
+                'phone-access-title': 'Quick Phone Access',
+                'phone-access-info': 'Access your health records instantly with your phone number',
+                'phone-security': 'Your phone number is encrypted and secure',
+                'doctor-login': 'Doctor Portal',
+                'doctor-login-subtitle': 'Secure access for medical professionals',
+                'dispensary-login': 'Pharmacy Portal',
+                'dispensary-login-subtitle': 'Medicine dispensing and inventory management',
+                'full-name': 'Full Name',
+                'phone-number': 'Phone Number',
+                'email-address': 'Email Address',
+                'age': 'Age',
+                'select-gender': 'Gender',
+                'male': 'Male',
+                'female': 'Female',
+                'other': 'Other',
+                'create-password': 'Create Password',
+                'password': 'Password',
+                'remember-me': 'Remember me',
+                'forgot-password': 'Forgot password?',
+                'register': 'Register',
+                'login': 'Login',
+                'cancel': 'Cancel',
+                'welcome': 'Welcome',
+                'how-help': 'How can we help you today?',
+                'health-score': 'Health Score',
+                'consultations': 'Consultations',
+                'prescriptions': 'Prescriptions',
+                'guest-mode': 'Guest Mode: You can use all features. For saved history, please register or login.',
+                'emergency-call': 'EMERGENCY CALL',
+                'connect-support': 'Connect to support immediately',
+                'chatbot': 'AI Assistant',
+                'quick-consultation': 'Smart health consultation',
+                'voice-input': 'Voice Care',
+                'speak-symptoms': 'Speak your symptoms',
+                'symptom-checker': 'Symptom Checker',
+                'check-symptoms': 'AI-powered diagnosis',
+                'health-tracker': 'Health Tracker',
+                'track-vitals': 'Monitor your vitals',
+                'manual-form': 'Detailed Medical Form',
+                'book-appointment': 'Book Appointment',
+                'serious-case': 'Report Urgent Case',
+                'my-prescriptions-patient': 'My Prescriptions',
+                'check-availability': 'Check Availability',
+                'no-prescriptions': 'No prescriptions yet',
+                'recent-consultations': 'Recent Consultations',
+                'no-consultations': 'No previous consultations',
+                'health-tips': 'Daily Health Tips',
+                'tip-hydration': '💧 Drink at least 8 glasses of water daily for optimal health',
+                'logout': '🚪 Logout',
+                'symptom-checker-subtitle': 'Get instant health insights',
+                'select-symptoms': 'Select your symptoms:',
+                'duration': 'How long have you had these symptoms?',
+                'ai-analysis': 'AI Analysis Results:',
+                'analyze-symptoms': 'Analyze Symptoms',
+                'track-vitals-subtitle': 'Monitor your daily health metrics',
+                'todays-metrics': 'Today\'s Health Metrics',
+                'save-metrics': 'Save Health Metrics',
+                'appointment-subtitle': 'Schedule your consultation',
+                'select-doctor': 'Select Doctor:',
+                'select-date': 'Date:',
+                'select-time': 'Time:',
+                'appointment-type': 'Appointment Type:',
+                'reason-visit': 'Reason for visit:',
+                'confirm-appointment': 'Confirm Appointment',
+                'medical-assistant': 'AI Medical Assistant',
+                'online': 'Online',
+                'chatbot-greeting': 'Hello! I\'m here to help you with your medical concerns. First, let me collect some basic information. What is your name?',
+                'type-your-response': 'Type your response...',
+                'send': 'Send',
+                'ai-typing': 'AI is typing...',
+                'voice-subtitle': 'Speak naturally about your health concerns',
+                'voice-instruction-details': 'Please provide your name, age, mobile number, and then describe your symptoms clearly',
+                'start-recording': '🎤 Start Recording',
+                'transcribed': 'Transcribed Text:',
+                'submit': 'Submit',
+                'form-subtitle': 'Comprehensive health assessment',
+                'primary-symptoms': 'Primary Symptoms:',
+                'describe-symptoms-detail': 'Describe your symptoms in detail...',
+                'symptom-duration': 'How long have you had these symptoms?',
+                'severity-level': 'Severity:',
+                'select-severity': 'Select severity level',
+                'mild': 'Mild (1-3)',
+                'moderate': 'Moderate (4-6)',
+                'severe': 'Severe (7-10)',
+                'medical-history': 'Any relevant medical history, allergies, or chronic conditions...',
+                'current-medications': 'List any medications you\'re currently taking',
+                'lifestyle-factors': 'Lifestyle Factors:',
+                'submit-form': 'Submit Form',
+                'urgency-level': 'Emergency Assessment',
+                'urgency-subtitle': 'Select the urgency level of your medical situation',
+                'serious-case-btn': 'Serious Case',
+                'doctor-response-1hr': 'Doctor will respond within 1 hour',
+                'emergency-hospital': 'Life-Threatening Emergency',
+                'hospital-prep': 'Immediate hospital preparation & emergency call',
+                'routine-case': 'Routine Consultation',
+                'routine-response': 'Standard appointment scheduling',
+                'back': '← Back to Dashboard',
+                'start-consultation-nav': '🩺',
+                'phone-access-nav': '📱',
+                'patient-login-nav': '👤',
+                'register-nav': '📝',
+                'doctor-login-nav': '👨‍⚕️',
+                'dispensary-login-nav': '🏪',
+                'select-doctor-type': 'Select Doctor Level',
+                'junior-doctor': 'Junior Doctor',
+                'senior-doctor': 'Senior Doctor',
+                'enter-phone': 'Enter your phone number',
+                'access-dashboard': 'Access Dashboard'
+            },
+            hi: {
+                'welcome-title': 'हेल्थकेयर कनेक्ट प्रो में आपका स्वागत है',
+                'welcome-subtitle': 'आपका स्वास्थ्य, हमारी प्राथमिकता। कभी भी, कहीं भी चिकित्सा सहायता प्राप्त करें।',
+                'patient-registration': 'मरीज़ पंजीकरण',
+                'registration-subtitle': 'हमारे स्वास्थ्य समुदाय में शामिल हों',
+                'login-subtitle': 'आपकी स्वास्थ्य यात्रा में वापस स्वागत है',
+                'phone-access-title': 'त्वरित फोन एक्सेस',
+                'phone-access-info': 'अपने फोन नंबर से तुरंत अपने स्वास्थ्य रिकॉर्ड तक पहुंचें',
+                'phone-security': 'आपका फोन नंबर एन्क्रिप्टेड और सुरक्षित है',
+                'doctor-login': 'डॉक्टर पोर्टल',
+                'doctor-login-subtitle': 'चिकित्सा पेशेवरों के लिए सुरक्षित पहुंच',
+                'dispensary-login': 'फार्मेसी पोर्टल',
+                'dispensary-login-subtitle': 'दवा वितरण और इन्वेंटरी प्रबंधन',
+                'full-name': 'पूरा नाम',
+                'phone-number': 'फोन नंबर',
+                'email-address': 'ईमेल पता',
+                'age': 'उम्र',
+                'select-gender': 'लिंग',
+                'male': 'पुरुष',
+                'female': 'महिला',
+                'other': 'अन्य',
+                'create-password': 'पासवर्ड बनाएं',
+                'password': 'पासवर्ड',
+                'remember-me': 'मुझे याद रखें',
+                'forgot-password': 'पासवर्ड भूल गए?',
+                'register': 'पंजीकरण करें',
+                'login': 'लॉगिन',
+                'cancel': 'रद्द करें',
+                'welcome': 'स्वागत है',
+                'how-help': 'आज हम आपकी कैसे मदद कर सकते हैं?',
+                'health-score': 'स्वास्थ्य स्कोर',
+                'consultations': 'परामर्श',
+                'prescriptions': 'प्रिस्क्रिप्शन',
+                'guest-mode': 'गेस्ट मोड: आप सभी सुविधाओं का उपयोग कर सकते हैं। इतिहास सहेजने के लिए, कृपया पंजीकरण करें या लॉगिन करें।',
+                'emergency-call': 'आपातकालीन कॉल',
+                'connect-support': 'तुरंत सहायता से जुड़ें',
+                'chatbot': 'AI सहायक',
+                'quick-consultation': 'स्मार्ट स्वास्थ्य परामर्श',
+                'voice-input': 'आवाज़ देखभाल',
+                'speak-symptoms': 'अपने लक्षण बोलें',
+                'symptom-checker': 'लक्षण जांचकर्ता',
+                'check-symptoms': 'AI-संचालित निदान',
+                'health-tracker': 'स्वास्थ्य ट्रैकर',
+                'track-vitals': 'अपने महत्वपूर्ण संकेतों की निगरानी करें',
+                'manual-form': 'विस्तृत चिकित्सा फॉर्म',
+                'book-appointment': 'अपॉइंटमेंट बुक करें',
+                'serious-case': 'तत्काल मामले की रिपोर्ट करें',
+                'my-prescriptions-patient': 'मेरे प्रिस्क्रिप्शन',
+                'check-availability': 'उपलब्धता जांचें',
+                'no-prescriptions': 'अभी तक कोई प्रिस्क्रिप्शन नहीं',
+                'recent-consultations': 'हाल की परामर्श',
+                'no-consultations': 'कोई पिछली परामर्श नहीं',
+                'health-tips': 'दैनिक स्वास्थ्य सुझाव',
+                'tip-hydration': '💧 इष्टतम स्वास्थ्य के लिए दिन में कम से कम 8 गिलास पानी पिएं',
+                'logout': '🚪 लॉगआउट'
+            }
+        };
+
+        // Language functions
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'hi' : 'en';
+            document.getElementById('translate-btn').innerHTML = currentLanguage === 'en' ? '🌐' : '🌐';
+            translatePage();
+        }
+
+        function translatePage() {
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLanguage][key]) {
+                    element.textContent = translations[currentLanguage][key];
+                }
+            });
+
+            const placeholderElements = document.querySelectorAll('[data-translate-placeholder]');
+            placeholderElements.forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder');
+                if (translations[currentLanguage][key]) {
+                    element.placeholder = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        // Navigation functions
+        function hideAllScreens() {
+            const screens = [
+                'patient-registration', 'patient-login', 'phone-access', 'doctor-login', 
+                'dispensary-login', 'patient-dashboard', 'doctor-dashboard', 'patient-queue-screen',
+                'prescription-writer-screen', 'symptom-checker-screen', 'health-tracker-screen', 
+                'appointment-booking-screen', 'chatbot-screen', 'voice-screen', 'manual-form-screen', 
+                'urgency-screen'
+            ];
+            screens.forEach(screen => {
+                const element = document.getElementById(screen);
+                if (element) element.classList.add('hidden');
+            });
+        }
+
+        function showDoctorDashboard() {
+            hideAllScreens();
+            document.getElementById('doctor-dashboard').classList.remove('hidden');
+            updateDoctorDashboard();
+            loadUrgentPatientsPreview();
+        }
+
+        function showPatientQueue() {
+            hideAllScreens();
+            document.getElementById('patient-queue-screen').classList.remove('hidden');
+            loadPatientQueue();
+        }
+
+        function showPrescriptionWriter() {
+            hideAllScreens();
+            document.getElementById('prescription-writer-screen').classList.remove('hidden');
+            loadPatientsForPrescription();
+        }
+
+        function showConsultationHistory() {
+            showStatus('📋 Loading consultation history...', 'info');
+            // This would show a detailed consultation history screen
+        }
+
+        function showPatientRecords() {
+            showStatus('📁 Loading patient records...', 'info');
+            // This would show patient records management screen
+        }
+
+        function showMedicalLibrary() {
+            showStatus('📚 Opening medical library...', 'info');
+            // This would show medical reference library
+        }
+
+        function showPatientDashboard() {
+            hideAllScreens();
+            document.getElementById('patient-dashboard').classList.remove('hidden');
+            updateHealthDashboard();
+            loadPatientPrescriptions();
+            loadConsultationHistory();
+            loadHealthTips();
+            
+            if (currentUser && currentUser.isGuest) {
+                document.getElementById('guest-info').classList.remove('hidden');
+            } else {
+                document.getElementById('guest-info').classList.add('hidden');
+            }
+        }
+
+        function showPatientRegistration() {
+            hideAllScreens();
+            document.getElementById('patient-registration').classList.remove('hidden');
+        }
+
+        function showPatientLogin() {
+            hideAllScreens();
+            document.getElementById('patient-login').classList.remove('hidden');
+        }
+
+        function showPhoneAccess() {
+            hideAllScreens();
+            document.getElementById('phone-access').classList.remove('hidden');
+        }
+
+        function showDoctorLogin() {
+            hideAllScreens();
+            document.getElementById('doctor-login').classList.remove('hidden');
+        }
+
+        function showDispensaryLogin() {
+            hideAllScreens();
+            document.getElementById('dispensary-login').classList.remove('hidden');
+        }
+
+        function showSymptomChecker() {
+            hideAllScreens();
+            document.getElementById('symptom-checker-screen').classList.remove('hidden');
+        }
+
+        function showHealthTracker() {
+            hideAllScreens();
+            document.getElementById('health-tracker-screen').classList.remove('hidden');
+            loadHealthMetrics();
+        }
+
+        function showAppointmentBooking() {
+            hideAllScreens();
+            document.getElementById('appointment-booking-screen').classList.remove('hidden');
+            setMinDate();
+        }
+
+        function showChatbot() {
+            hideAllScreens();
+            document.getElementById('chatbot-screen').classList.remove('hidden');
+            resetChatbot();
+        }
+
+        function showVoiceInput() {
+            hideAllScreens();
+            document.getElementById('voice-screen').classList.remove('hidden');
+        }
+
+        function showManualForm() {
+            hideAllScreens();
+            document.getElementById('manual-form-screen').classList.remove('hidden');
+        }
+
+        function showUrgencySelector() {
+            hideAllScreens();
+            document.getElementById('urgency-screen').classList.remove('hidden');
+        }
+
+        // Enhanced Authentication functions
+        function registerPatient(event) {
+            event.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const phone = document.getElementById('reg-phone').value;
+            const email = document.getElementById('reg-email').value;
+            const age = document.getElementById('reg-age').value;
+            const gender = document.getElementById('reg-gender').value;
+
+            currentUser = {
+                name: name,
+                phone: phone,
+                email: email,
+                age: age,
+                gender: gender,
+                type: 'patient',
+                isGuest: false,
+                registrationDate: new Date().toLocaleDateString()
+            };
+
+            document.getElementById('patient-name').textContent = currentUser.name;
+            showStatus('🎉 Registration successful! Welcome to HealthCare Connect Pro.', 'success');
+            setTimeout(() => showPatientDashboard(), 1500);
+        }
+
+        function loginPatient(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            
+            currentUser = {
+                name: 'John Doe',
+                email: email,
+                type: 'patient',
+                isGuest: false
+            };
+
+            document.getElementById('patient-name').textContent = currentUser.name;
+            showStatus('✅ Login successful! Welcome back.', 'success');
+            setTimeout(() => showPatientDashboard(), 1500);
+        }
+
+        function accessWithPhone(event) {
+            event.preventDefault();
+            const phone = document.getElementById('phone-access-number').value;
+            
+            currentUser = {
+                name: 'Patient (' + phone.slice(-4) + ')',
+                phone: phone,
+                type: 'patient',
+                isPhoneUser: true,
+                isGuest: false
+            };
+
+            document.getElementById('patient-name').textContent = currentUser.name;
+            showStatus('📱 Phone access successful!', 'success');
+            setTimeout(() => showPatientDashboard(), 1500);
+        }
+
+        function loginDoctor(event) {
+            event.preventDefault();
+            const email = document.getElementById('doctor-email').value;
+            const doctorType = document.getElementById('doctor-type').value;
+            
+            currentUser = {
+                name: doctorType === 'junior' ? 'Dr. Junior Smith' : 'Dr. Senior Johnson',
+                email: email,
+                type: 'doctor',
+                doctorType: doctorType
+            };
+
+            showStatus('👨‍⚕️ Doctor login successful!', 'success');
+            setTimeout(() => showDoctorDashboard(), 1500);
+        }
+
+        function loginDispensary(event) {
+            event.preventDefault();
+            const email = document.getElementById('dispensary-email').value;
+            
+            currentUser = {
+                name: 'Pharmacy Staff',
+                email: email,
+                type: 'dispensary'
+            };
+
+            showStatus('🏪 Dispensary login successful!', 'success');
+            setTimeout(() => showPatientDashboard(), 1500); // For demo, redirect to patient dashboard
+        }
+
+        function logout() {
+            currentUser = {
+                name: 'Patient',
+                email: 'patient@example.com',
+                type: 'patient',
+                isGuest: true
+            };
+            document.getElementById('patient-name').textContent = currentUser.name;
+            showPatientDashboard();
+            showStatus('👋 Logged out successfully', 'info');
+        }
+
+        // Enhanced Symptom Checker
+        function toggleSymptom(symptom) {
+            const button = event.target;
+            if (selectedSymptoms.includes(symptom)) {
+                selectedSymptoms = selectedSymptoms.filter(s => s !== symptom);
+                button.classList.remove('bg-blue-100', 'border-blue-500', 'text-blue-700');
+                button.classList.add('border-gray-200');
+            } else {
+                selectedSymptoms.push(symptom);
+                button.classList.add('bg-blue-100', 'border-blue-500', 'text-blue-700');
+                button.classList.remove('border-gray-200');
+            }
+        }
+
+        function analyzeSymptoms() {
+            if (selectedSymptoms.length === 0) {
+                showStatus('⚠️ Please select at least one symptom', 'warning');
+                return;
+            }
+
+            const duration = document.getElementById('symptom-duration').value;
+            if (!duration) {
+                showStatus('⚠️ Please select symptom duration', 'warning');
+                return;
+            }
+
+            // Simulate AI analysis
+            const resultsDiv = document.getElementById('symptom-results');
+            const analysisDiv = document.getElementById('symptom-analysis');
+            
+            resultsDiv.classList.remove('hidden');
+            
+            // Generate analysis based on selected symptoms
+            let analysis = `Based on your symptoms (${selectedSymptoms.join(', ')}) lasting ${duration}, here's what our AI suggests:\n\n`;
+            
+            if (selectedSymptoms.includes('fever') && selectedSymptoms.includes('headache')) {
+                analysis += "🤒 Possible viral infection. Rest, hydration, and monitoring recommended.\n";
+            }
+            if (selectedSymptoms.includes('cough') && selectedSymptoms.includes('fatigue')) {
+                analysis += "😷 Respiratory symptoms detected. Consider consultation if symptoms worsen.\n";
+            }
+            
+            analysis += "\n⚠️ This is AI-generated guidance. Please consult a healthcare professional for proper diagnosis.";
+            
+            analysisDiv.textContent = analysis;
+            
+            // Add to consultation history
+            addConsultation('AI Symptom Checker', selectedSymptoms.join(', '), 'completed');
+            showStatus('🔍 Symptom analysis completed!', 'success');
+        }
+
+        // Health Tracker Functions
+        function loadHealthMetrics() {
+            // Load saved metrics
+            if (healthMetrics.bloodPressure) {
+                document.getElementById('display-bp').textContent = healthMetrics.bloodPressure;
+            }
+            if (healthMetrics.heartRate) {
+                document.getElementById('display-hr').textContent = healthMetrics.heartRate;
+            }
+            if (healthMetrics.weight) {
+                document.getElementById('display-weight').textContent = healthMetrics.weight;
+            }
+            if (healthMetrics.temperature) {
+                document.getElementById('display-temp').textContent = healthMetrics.temperature;
+            }
+        }
+
+        function saveHealthMetrics() {
+            const systolic = document.getElementById('bp-systolic').value;
+            const diastolic = document.getElementById('bp-diastolic').value;
+            const heartRate = document.getElementById('heart-rate').value;
+            const weight = document.getElementById('weight').value;
+            const temperature = document.getElementById('temperature').value;
+
+            if (systolic && diastolic) {
+                healthMetrics.bloodPressure = `${systolic}/${diastolic}`;
+                document.getElementById('display-bp').textContent = healthMetrics.bloodPressure;
+            }
+            if (heartRate) {
+                healthMetrics.heartRate = heartRate;
+                document.getElementById('display-hr').textContent = heartRate;
+            }
+            if (weight) {
+                healthMetrics.weight = weight;
+                document.getElementById('display-weight').textContent = weight;
+            }
+            if (temperature) {
+                healthMetrics.temperature = temperature;
+                document.getElementById('display-temp').textContent = temperature;
+            }
+
+            showStatus('📊 Health metrics saved successfully!', 'success');
+            updateHealthScore();
+        }
+
+        // Appointment Booking
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointment-date').min = today;
+        }
+
+        function bookAppointment(event) {
+            event.preventDefault();
+            const doctor = document.getElementById('appointment-doctor').value;
+            const date = document.getElementById('appointment-date').value;
+            const time = document.getElementById('appointment-time').value;
+            const type = document.querySelector('input[name="appointment-type"]:checked')?.value;
+            const reason = document.getElementById('appointment-reason').value;
+
+            if (!doctor || !date || !time || !type) {
+                showStatus('⚠️ Please fill in all required fields', 'warning');
+                return;
+            }
+
+            const appointment = {
+                id: Date.now(),
+                doctor: doctor,
+                date: date,
+                time: time,
+                type: type,
+                reason: reason,
+                status: 'scheduled',
+                bookedDate: new Date().toLocaleDateString()
+            };
+
+            appointments.push(appointment);
+            addConsultation('Appointment Booked', `${doctor} - ${date} ${time}`, 'scheduled');
+            
+            showStatus('📅 Appointment booked successfully!', 'success');
+            setTimeout(() => showPatientDashboard(), 1500);
+        }
+
+        // Enhanced Chatbot
+        let chatbotState = {
+            step: 'name',
+            patientData: {}
+        };
+
+        function resetChatbot() {
+            chatbotState = { step: 'name', patientData: {} };
+            const messages = document.getElementById('chat-messages');
+            messages.innerHTML = `
+                <div class="bg-blue-100 p-3 rounded-2xl rounded-tl-sm max-w-xs">
+                    <div class="flex items-center mb-1">
+                        <span class="text-xs text-blue-600 font-semibold">AI Assistant</span>
+                    </div>
+                    <p class="text-sm text-gray-800">Hello! I'm here to help you with your medical concerns. First, let me collect some basic information. What is your name?</p>
+                </div>
+            `;
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const messages = document.getElementById('chat-messages');
+            
+            if (input.value.trim()) {
+                // Add user message
+                const userMsg = document.createElement('div');
+                userMsg.className = 'bg-gray-200 p-3 rounded-2xl rounded-tr-sm max-w-xs ml-auto';
+                userMsg.innerHTML = `
+                    <div class="flex items-center justify-end mb-1">
+                        <span class="text-xs text-gray-600 font-semibold">You</span>
+                    </div>
+                    <p class="text-sm text-gray-800">${input.value}</p>
+                `;
+                messages.appendChild(userMsg);
+
+                // Show typing indicator
+                showTypingIndicator();
+
+                // Process response
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    processChatbotResponse(input.value.trim(), messages);
+                }, 1500);
+
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typing-indicator').classList.remove('hidden');
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typing-indicator').classList.add('hidden');
+        }
+
+        function processChatbotResponse(userInput, messages) {
+            let botResponse = '';
+            
+            switch(chatbotState.step) {
+                case 'name':
+                    chatbotState.patientData.name = userInput;
+                    chatbotState.step = 'age';
+                    botResponse = `Nice to meet you, ${userInput}! 👋 What is your age?`;
+                    break;
+                    
+                case 'age':
+                    chatbotState.patientData.age = userInput;
+                    chatbotState.step = 'mobile';
+                    botResponse = `Thank you! 📱 Now, please provide your mobile number for our records.`;
+                    break;
+                    
+                case 'mobile':
+                    chatbotState.patientData.mobile = userInput;
+                    chatbotState.step = 'symptoms';
+                    botResponse = `Perfect! 🩺 Now please describe your symptoms in detail. What health concerns are you experiencing?`;
+                    break;
+                    
+                case 'symptoms':
+                    chatbotState.patientData.symptoms = userInput;
+                    chatbotState.step = 'complete';
+                    botResponse = `Thank you for providing all the information. 📋 Based on your symptoms, I recommend scheduling a consultation with our medical team. I've added you to the patient queue. A doctor will review your case shortly. 👨‍⚕️`;
+                    
+                    // Add patient to queue and consultation record
+                    addPatientToQueue(
+                        chatbotState.patientData.name, 
+                        chatbotState.patientData.symptoms, 
+                        'normal'
+                    );
+                    addConsultation('AI Chatbot', chatbotState.patientData.symptoms, 'pending');
+                    
+                    // Reset for next conversation
+                    setTimeout(() => {
+                        chatbotState = { step: 'name', patientData: {} };
+                    }, 2000);
+                    break;
+                    
+                case 'complete':
+                    botResponse = `Is there anything else I can help you with? 🤔 If you have new symptoms, I can start a new consultation for you.`;
+                    chatbotState = { step: 'name', patientData: {} };
+                    break;
+            }
+
+            // Add bot response
+            const botMsg = document.createElement('div');
+            botMsg.className = 'bg-blue-100 p-3 rounded-2xl rounded-tl-sm max-w-xs';
+            botMsg.innerHTML = `
+                <div class="flex items-center mb-1">
+                    <span class="text-xs text-blue-600 font-semibold">AI Assistant</span>
+                </div>
+                <p class="text-sm text-gray-800">${botResponse}</p>
+            `;
+            messages.appendChild(botMsg);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Enhanced Voice Input
+        function toggleVoiceRecording() {
+            const btn = document.getElementById('voice-btn');
+            const icon = document.getElementById('voice-icon');
+            const textDiv = document.getElementById('voice-text');
+            const animation = document.getElementById('voice-animation');
+
+            if (!isRecording) {
+                isRecording = true;
+                btn.innerHTML = '🛑 Stop Recording';
+                btn.className = 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white py-4 px-8 rounded-full text-lg font-semibold mb-4 transform hover:scale-105 transition-all';
+                icon.textContent = '🔴';
+                animation.classList.add('animate-pulse');
+                
+                // Simulate voice recording with enhanced transcription
+                setTimeout(() => {
+                    textDiv.classList.remove('hidden');
+                    document.getElementById('transcribed-content').innerHTML = `
+                        <div class="space-y-2">
+                            <p><strong>Name:</strong> Sarah Johnson</p>
+                            <p><strong>Age:</strong> 32 years old</p>
+                            <p><strong>Mobile:</strong> +91-9876543210</p>
+                            <p><strong>Symptoms:</strong> I have been experiencing severe headaches and mild fever for the past two days. The headache is throbbing and gets worse in the evening. I also feel slightly nauseous and have some sensitivity to light.</p>
+                        </div>
+                    `;
+                }, 3000);
+            } else {
+                isRecording = false;
+                btn.innerHTML = '🎤 Start Recording';
+                btn.className = 'bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white py-4 px-8 rounded-full text-lg font-semibold mb-4 transform hover:scale-105 transition-all';
+                icon.textContent = '🎤';
+                animation.classList.remove('animate-pulse');
+            }
+        }
+
+        function submitVoiceInput() {
+            if (document.getElementById('voice-text').classList.contains('hidden')) {
+                showStatus('⚠️ Please record your symptoms first', 'warning');
+                return;
+            }
+            
+            const sampleData = {
+                name: 'Sarah Johnson',
+                age: '32',
+                mobile: '+91-9876543210',
+                symptoms: 'Severe headaches and mild fever for 2 days, throbbing pain worse in evening, nausea, light sensitivity'
+            };
+            
+            addConsultation('Voice Input', sampleData.symptoms, 'pending');
+            addPatientToQueue(sampleData.name, sampleData.symptoms, 'normal');
+            showStatus('🎤 Voice input submitted successfully! Patient added to queue.', 'success');
+            setTimeout(() => showPatientDashboard(), 1500);
+        }
+
+        // Enhanced Manual Form
+        function submitManualForm(event) {
+            event.preventDefault();
+            const symptoms = document.getElementById('symptoms').value;
+            const duration = document.getElementById('duration').value;
+            const severity = document.getElementById('severity').value;
+            const medicalHistory = document.getElementById('medical-history').value;
+            const currentMedications = document.getElementById('current-medications').value;
+
+            if (!symptoms || !duration || !severity) {
+                showStatus('⚠️ Please fill in all required fields', 'warning');
+                return;
+            }
+
+            // Collect lifestyle factors
+            const lifestyleFactors = [];
+            document.querySelectorAll('input[name="lifestyle"]:checked').forEach(checkbox => {
+                lifestyleFactors.push(checkbox.value);
+            });
+
+            const formData = {
+                symptoms,
+                duration,
+                severity,
+                medicalHistory,
+                currentMedications,
+                lifestyleFactors: lifestyleFactors.join(', ')
+            };
+
+            addConsultation('Detailed Form', symptoms, 'pending');
+            addPatientToQueue(currentUser.name || 'Patient', symptoms, severity === 'severe' ? 'urgent' : 'normal');
+            showStatus('📝 Detailed form submitted successfully!', 'success');
+            setTimeout(() => showPatientDashboard(), 1500);
+        }
+
+        // Enhanced Urgency Handler
+        function handleUrgentCase(urgency) {
+            let message = '';
+            let status = '';
+            
+            switch(urgency) {
+                case 'serious':
+                    addConsultation('Serious Case', 'Urgent medical attention required', 'urgent');
+                    addPatientToQueue(currentUser.name || 'Patient', 'Urgent medical attention required', 'urgent');
+                    message = '🟡 Serious case reported. Doctor will respond within 1 hour.';
+                    status = 'warning';
+                    break;
+                case 'emergency':
+                    addConsultation('Emergency', 'Life-threatening emergency', 'emergency');
+                    addPatientToQueue(currentUser.name || 'Patient', 'Life-threatening emergency', 'emergency');
+                    message = '🔴 Emergency case reported. Hospital staff alerted. Emergency services contacted.';
+                    status = 'error';
+                    setTimeout(() => {
+                        showStatus('📞 Emergency call initiated. Please stay on the line.', 'info');
+                    }, 3000);
+                    break;
+                case 'routine':
+                    addConsultation('Routine', 'General health consultation', 'pending');
+                    addPatientToQueue(currentUser.name || 'Patient', 'General health consultation', 'normal');
+                    message = '🟢 Routine consultation scheduled. You will be contacted soon.';
+                    status = 'success';
+                    break;
+            }
+            
+            showStatus(message, status);
+            setTimeout(() => showPatientDashboard(), 2000);
+        }
+
+        // Utility Functions
+        function updateHealthDashboard() {
+            // Update health score based on various factors
+            let score = 95;
+            if (consultations.length > 5) score -= 5;
+            if (selectedSymptoms.length > 0) score -= 10;
+            
+            document.getElementById('health-score').textContent = score;
+            document.getElementById('consultations-count').textContent = consultations.length;
+            document.getElementById('prescriptions-count').textContent = patientPrescriptions.length;
+        }
+
+        function updateHealthScore() {
+            // Calculate health score based on metrics
+            let score = 90;
+            if (healthMetrics.bloodPressure) {
+                const [systolic] = healthMetrics.bloodPressure.split('/').map(Number);
+                if (systolic > 140) score -= 10;
+                else if (systolic > 120) score -= 5;
+            }
+            if (healthMetrics.heartRate) {
+                const hr = Number(healthMetrics.heartRate);
+                if (hr > 100 || hr < 60) score -= 5;
+            }
+            
+            document.getElementById('health-score').textContent = Math.max(score, 60);
+        }
+
+        function loadHealthTips() {
+            const tips = [
+                '💧 Drink at least 8 glasses of water daily for optimal health',
+                '🏃‍♂️ Get 30 minutes of exercise daily to boost your immune system',
+                '😴 Aim for 7-9 hours of quality sleep each night',
+                '🥗 Eat a balanced diet rich in fruits and vegetables',
+                '🧘‍♀️ Practice stress management techniques like meditation'
+            ];
+            
+            const randomTip = tips[Math.floor(Math.random() * tips.length)];
+            document.getElementById('health-tips').innerHTML = `
+                <div class="bg-white p-3 rounded-xl border border-gray-200">
+                    <p class="text-sm text-gray-700">${randomTip}</p>
+                </div>
+            `;
+        }
+
+        function addConsultation(type, symptoms, status) {
+            const consultation = {
+                id: Date.now(),
+                type: type,
+                symptoms: symptoms,
+                status: status,
+                date: new Date().toLocaleDateString(),
+                time: new Date().toLocaleTimeString()
+            };
+            consultations.unshift(consultation);
+        }
+
+        function addPatientToQueue(name, symptoms, urgency) {
+            const patient = {
+                id: Date.now(),
+                name: name,
+                symptoms: symptoms,
+                urgency: urgency,
+                time: new Date().toLocaleTimeString(),
+                medicalHistory: 'No significant history',
+                currentMedications: 'None'
+            };
+            patients.push(patient);
+        }
+
+        function loadConsultationHistory() {
+            const history = document.getElementById('consultation-history');
+            history.innerHTML = '';
+
+            if (consultations.length === 0) {
+                history.innerHTML = '<div class="text-gray-500 text-center py-6 bg-gray-50 rounded-xl">No previous consultations</div>';
+                return;
+            }
+
+            consultations.slice(0, 3).forEach(consultation => {
+                const statusColors = {
+                    'emergency': 'text-red-600 bg-red-50',
+                    'urgent': 'text-orange-600 bg-orange-50',
+                    'completed': 'text-green-600 bg-green-50',
+                    'pending': 'text-blue-600 bg-blue-50',
+                    'scheduled': 'text-purple-600 bg-purple-50'
+                };
+                
+                const statusClass = statusColors[consultation.status] || 'text-gray-600 bg-gray-50';
+                
+                const consultationDiv = document.createElement('div');
+                consultationDiv.className = 'bg-gray-50 p-4 rounded-xl border border-gray-200 hover:shadow-md transition-all';
+                consultationDiv.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-800 flex items-center">
+                                <span class="mr-2">${getConsultationIcon(consultation.type)}</span>
+                                ${consultation.type}
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">${consultation.symptoms}</div>
+                            <div class="text-xs text-gray-500 mt-2">${consultation.date} at ${consultation.time}</div>
+                        </div>
+                        <div class="text-xs px-2 py-1 rounded-full ${statusClass} capitalize font-semibold">
+                            ${consultation.status}
+                        </div>
+                    </div>
+                `;
+                history.appendChild(consultationDiv);
+            });
+        }
+
+        function getConsultationIcon(type) {
+            const icons = {
+                'AI Chatbot': '🤖',
+                'Voice Input': '🎤',
+                'Detailed Form': '📝',
+                'AI Symptom Checker': '🔍',
+                'Serious Case': '🟡',
+                'Emergency': '🔴',
+                'Routine': '🟢',
+                'Appointment Booked': '📅'
+            };
+            return icons[type] || '💬';
+        }
+
+        function loadPatientPrescriptions() {
+            const prescriptions_div = document.getElementById('patient-prescriptions');
+            prescriptions_div.innerHTML = '';
+
+            if (patientPrescriptions.length === 0) {
+                prescriptions_div.innerHTML = '<div class="text-gray-500 text-center py-6 bg-gray-50 rounded-xl">No prescriptions yet</div>';
+                return;
+            }
+
+            patientPrescriptions.slice(0, 3).forEach(prescription => {
+                const statusColors = {
+                    'dispensed': 'text-green-600 bg-green-50',
+                    'prescribed': 'text-blue-600 bg-blue-50',
+                    'pending': 'text-orange-600 bg-orange-50'
+                };
+                
+                const statusClass = statusColors[prescription.status] || 'text-gray-600 bg-gray-50';
+                const statusText = prescription.status === 'dispensed' ? 'Ready for pickup' : 'Prescribed';
+                
+                const prescDiv = document.createElement('div');
+                prescDiv.className = 'bg-blue-50 p-4 rounded-xl border border-blue-200 hover:shadow-md transition-all';
+                prescDiv.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="font-semibold text-blue-800 flex items-center">
+                                <span class="mr-2">💊</span>
+                                ${prescription.medication}
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">${prescription.dosage} - ${prescription.frequency}</div>
+                            <div class="text-xs text-gray-500 mt-1">Duration: ${prescription.duration} days</div>
+                            <div class="text-xs text-gray-500">By: ${prescription.doctorName}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs px-2 py-1 rounded-full ${statusClass} font-semibold">${statusText}</div>
+                            <div class="text-xs text-gray-500 mt-1">${prescription.prescribedDate}</div>
+                        </div>
+                    </div>
+                `;
+                prescriptions_div.appendChild(prescDiv);
+            });
+        }
+
+        function checkMedicineAvailability() {
+            showStatus('🏪 Checking medicine availability...', 'info');
+            setTimeout(() => {
+                showStatus('✅ All prescribed medicines are available at nearby pharmacies', 'success');
+            }, 2000);
+        }
+
+        function initiateCall() {
+            showStatus('📞 Connecting to emergency support...', 'info');
+            setTimeout(() => {
+                showStatus('🚨 Connected! Emergency support will assist you shortly.', 'success');
+            }, 2000);
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status-message');
+            const statusText = document.getElementById('status-text');
+            const statusIcon = document.getElementById('status-icon');
+            
+            // Set icon based on type
+            const icons = {
+                'success': '✅',
+                'error': '❌',
+                'warning': '⚠️',
+                'info': 'ℹ️'
+            };
+            
+            statusIcon.textContent = icons[type] || 'ℹ️';
+            statusText.textContent = message;
+            
+            statusDiv.className = `fixed top-20 left-1/2 transform -translate-x-1/2 px-6 py-4 rounded-2xl shadow-2xl z-50 notification border ${
+                type === 'success' ? 'bg-green-500 border-green-600' : 
+                type === 'error' ? 'bg-red-500 border-red-600' : 
+                type === 'warning' ? 'bg-orange-500 border-orange-600' : 
+                'bg-blue-500 border-blue-600'
+            } text-white`;
+            
+            statusDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                statusDiv.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Event listeners
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Initialize app
+        function initializeApp() {
+            // Set default user
+            currentUser = {
+                name: 'Patient',
+                email: 'patient@example.com',
+                type: 'patient',
+                isGuest: true
+            };
+            
+            document.getElementById('patient-name').textContent = currentUser.name;
+            
+            // Initialize sample data
+            patientPrescriptions = [
+                {
+                    id: 1,
+                    medication: 'Paracetamol',
+                    dosage: '500mg',
+                    frequency: '3 times daily',
+                    duration: '5',
+                    status: 'prescribed',
+                    doctorName: 'Dr. Smith',
+                    prescribedDate: '2024-01-15'
+                }
+            ];
+            
+            // Load initial data
+            updateHealthDashboard();
+            loadPatientPrescriptions();
+            loadConsultationHistory();
+            loadHealthTips();
+            document.getElementById('guest-info').classList.remove('hidden');
+        }
+
+        // Doctor Dashboard Functions
+        function updateDoctorDashboard() {
+            if (currentUser && currentUser.name) {
+                document.getElementById('doctor-name').textContent = currentUser.name;
+            }
+            
+            // Update statistics
+            const pendingCount = patients.filter(p => p.urgency !== 'completed').length;
+            const todayConsultations = consultations.filter(c => c.date === new Date().toLocaleDateString()).length;
+            const prescriptionsCount = prescriptions.length;
+            
+            document.getElementById('pending-patients').textContent = pendingCount;
+            document.getElementById('consultations-today').textContent = todayConsultations;
+            document.getElementById('prescriptions-written').textContent = prescriptionsCount;
+        }
+
+        function loadUrgentPatientsPreview() {
+            const urgentPreview = document.getElementById('urgent-patients-preview');
+            const urgentPatients = patients.filter(p => p.urgency === 'emergency' || p.urgency === 'urgent').slice(0, 3);
+            
+            urgentPreview.innerHTML = '';
+            
+            if (urgentPatients.length === 0) {
+                urgentPreview.innerHTML = '<div class="text-gray-500 text-center py-6 bg-gray-50 rounded-xl">No urgent cases at the moment</div>';
+                return;
+            }
+            
+            urgentPatients.forEach(patient => {
+                const urgencyColors = {
+                    'emergency': 'bg-red-100 border-red-300 text-red-800',
+                    'urgent': 'bg-orange-100 border-orange-300 text-orange-800'
+                };
+                
+                const patientDiv = document.createElement('div');
+                patientDiv.className = `${urgencyColors[patient.urgency]} p-4 rounded-xl border`;
+                patientDiv.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="font-semibold flex items-center">
+                                <span class="mr-2">${patient.urgency === 'emergency' ? '🚨' : '⚠️'}</span>
+                                ${patient.name}
+                            </div>
+                            <div class="text-sm mt-1">${patient.symptoms}</div>
+                            <div class="text-xs mt-1">Waiting since: ${patient.time}</div>
+                        </div>
+                        <button onclick="consultPatient('${patient.id}')" class="text-xs px-3 py-1 bg-white rounded-full hover:bg-gray-50 transition-all">
+                            Consult
+                        </button>
+                    </div>
+                `;
+                urgentPreview.appendChild(patientDiv);
+            });
+        }
+
+        function loadPatientQueue() {
+            const queueList = document.getElementById('patient-queue-list');
+            queueList.innerHTML = '';
+            
+            if (patients.length === 0) {
+                queueList.innerHTML = '<div class="text-gray-500 text-center py-8 bg-gray-50 rounded-xl">No patients in queue</div>';
+                return;
+            }
+            
+            // Sort patients by urgency
+            const sortedPatients = [...patients].sort((a, b) => {
+                const urgencyOrder = { 'emergency': 0, 'urgent': 1, 'normal': 2 };
+                return urgencyOrder[a.urgency] - urgencyOrder[b.urgency];
+            });
+            
+            sortedPatients.forEach(patient => {
+                const urgencyColors = {
+                    'emergency': 'bg-red-50 border-red-200',
+                    'urgent': 'bg-orange-50 border-orange-200',
+                    'normal': 'bg-blue-50 border-blue-200'
+                };
+                
+                const urgencyIcons = {
+                    'emergency': '🚨',
+                    'urgent': '⚠️',
+                    'normal': '👤'
+                };
+                
+                const patientDiv = document.createElement('div');
+                patientDiv.className = `${urgencyColors[patient.urgency]} p-4 rounded-xl border hover:shadow-md transition-all`;
+                patientDiv.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-800 flex items-center">
+                                <span class="mr-2">${urgencyIcons[patient.urgency]}</span>
+                                ${patient.name}
+                                <span class="ml-2 text-xs px-2 py-1 rounded-full bg-white text-gray-600 capitalize">${patient.urgency}</span>
+                            </div>
+                            <div class="text-sm text-gray-600 mt-2">
+                                <strong>Symptoms:</strong> ${patient.symptoms}
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">
+                                <strong>Medical History:</strong> ${patient.medicalHistory}
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">
+                                <strong>Current Medications:</strong> ${patient.currentMedications}
+                            </div>
+                            <div class="text-xs text-gray-500 mt-2">Waiting since: ${patient.time}</div>
+                        </div>
+                        <div class="flex flex-col space-y-2 ml-4">
+                            <button onclick="consultPatient('${patient.id}')" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-all">
+                                Start Consultation
+                            </button>
+                            <button onclick="viewPatientDetails('${patient.id}')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200 transition-all">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                queueList.appendChild(patientDiv);
+            });
+        }
+
+        function filterQueue(filter) {
+            // Update filter buttons
+            document.querySelectorAll('.queue-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-100', 'text-blue-700');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            event.target.classList.add('active', 'bg-blue-100', 'text-blue-700');
+            event.target.classList.remove('bg-gray-100', 'text-gray-700');
+            
+            // Filter and display patients
+            const queueList = document.getElementById('patient-queue-list');
+            queueList.innerHTML = '';
+            
+            let filteredPatients = patients;
+            if (filter !== 'all') {
+                filteredPatients = patients.filter(p => p.urgency === filter);
+            }
+            
+            if (filteredPatients.length === 0) {
+                queueList.innerHTML = `<div class="text-gray-500 text-center py-8 bg-gray-50 rounded-xl">No ${filter === 'all' ? '' : filter} patients in queue</div>`;
+                return;
+            }
+            
+            // Re-render filtered patients (reuse the same logic as loadPatientQueue)
+            const sortedPatients = [...filteredPatients].sort((a, b) => {
+                const urgencyOrder = { 'emergency': 0, 'urgent': 1, 'normal': 2 };
+                return urgencyOrder[a.urgency] - urgencyOrder[b.urgency];
+            });
+            
+            sortedPatients.forEach(patient => {
+                const urgencyColors = {
+                    'emergency': 'bg-red-50 border-red-200',
+                    'urgent': 'bg-orange-50 border-orange-200',
+                    'normal': 'bg-blue-50 border-blue-200'
+                };
+                
+                const urgencyIcons = {
+                    'emergency': '🚨',
+                    'urgent': '⚠️',
+                    'normal': '👤'
+                };
+                
+                const patientDiv = document.createElement('div');
+                patientDiv.className = `${urgencyColors[patient.urgency]} p-4 rounded-xl border hover:shadow-md transition-all`;
+                patientDiv.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-800 flex items-center">
+                                <span class="mr-2">${urgencyIcons[patient.urgency]}</span>
+                                ${patient.name}
+                                <span class="ml-2 text-xs px-2 py-1 rounded-full bg-white text-gray-600 capitalize">${patient.urgency}</span>
+                            </div>
+                            <div class="text-sm text-gray-600 mt-2">
+                                <strong>Symptoms:</strong> ${patient.symptoms}
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">
+                                <strong>Medical History:</strong> ${patient.medicalHistory}
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">
+                                <strong>Current Medications:</strong> ${patient.currentMedications}
+                            </div>
+                            <div class="text-xs text-gray-500 mt-2">Waiting since: ${patient.time}</div>
+                        </div>
+                        <div class="flex flex-col space-y-2 ml-4">
+                            <button onclick="consultPatient('${patient.id}')" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-all">
+                                Start Consultation
+                            </button>
+                            <button onclick="viewPatientDetails('${patient.id}')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200 transition-all">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                queueList.appendChild(patientDiv);
+            });
+        }
+
+        function consultPatient(patientId) {
+            const patient = patients.find(p => p.id == patientId);
+            if (patient) {
+                showStatus(`🩺 Starting consultation with ${patient.name}...`, 'info');
+                // Here you would typically open a consultation interface
+                setTimeout(() => {
+                    showStatus(`✅ Consultation with ${patient.name} completed!`, 'success');
+                    // Remove patient from queue or mark as completed
+                    patient.urgency = 'completed';
+                    updateDoctorDashboard();
+                    loadPatientQueue();
+                }, 3000);
+            }
+        }
+
+        function viewPatientDetails(patientId) {
+            const patient = patients.find(p => p.id == patientId);
+            if (patient) {
+                showStatus(`📋 Viewing details for ${patient.name}...`, 'info');
+                // Here you would show detailed patient information
+            }
+        }
+
+        function loadPatientsForPrescription() {
+            const patientSelect = document.getElementById('prescription-patient');
+            patientSelect.innerHTML = '<option value="">Choose a patient</option>';
+            
+            // Add patients from queue and recent consultations
+            patients.forEach(patient => {
+                const option = document.createElement('option');
+                option.value = patient.id;
+                option.textContent = `${patient.name} - ${patient.symptoms.substring(0, 30)}...`;
+                patientSelect.appendChild(option);
+            });
+        }
+
+        function writePrescription(event) {
+            event.preventDefault();
+            
+            const patientId = document.getElementById('prescription-patient').value;
+            const medication = document.getElementById('medication-name').value;
+            const dosage = document.getElementById('medication-dosage').value;
+            const frequency = document.getElementById('medication-frequency').value;
+            const duration = document.getElementById('medication-duration').value;
+            const instructions = document.getElementById('medication-instructions').value;
+            
+            if (!patientId || !medication || !dosage || !frequency || !duration) {
+                showStatus('⚠️ Please fill in all required fields', 'warning');
+                return;
+            }
+            
+            const patient = patients.find(p => p.id == patientId);
+            const prescription = {
+                id: Date.now(),
+                patientId: patientId,
+                patientName: patient ? patient.name : 'Unknown Patient',
+                medication: medication,
+                dosage: dosage,
+                frequency: frequency,
+                duration: duration,
+                instructions: instructions,
+                doctorName: currentUser.name,
+                prescribedDate: new Date().toLocaleDateString(),
+                status: 'prescribed'
+            };
+            
+            prescriptions.push(prescription);
+            patientPrescriptions.push(prescription);
+            
+            // Clear form
+            document.getElementById('prescription-patient').value = '';
+            document.getElementById('medication-name').value = '';
+            document.getElementById('medication-dosage').value = '';
+            document.getElementById('medication-frequency').value = '';
+            document.getElementById('medication-duration').value = '';
+            document.getElementById('medication-instructions').value = '';
+            
+            showStatus(`💊 Prescription created for ${patient ? patient.name : 'patient'}!`, 'success');
+            updateDoctorDashboard();
+            
+            setTimeout(() => {
+                showDoctorDashboard();
+            }, 2000);
+        }
+
+        // Initialize the app
+        initializeApp();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d106eb91649a8f',t:'MTc1NzUyOTM0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
