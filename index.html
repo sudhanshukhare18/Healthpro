@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HealthCare Connect Pro</title>
+    <title>Sehat Mitra</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .fade-in { animation: fadeIn 0.3s ease-in; }
@@ -21,7 +21,7 @@
     <nav class="bg-white shadow-lg sticky top-0 z-50">
         <div class="max-w-md mx-auto px-4 py-3">
             <div class="flex justify-between items-center">
-                <h1 class="text-xl font-bold text-blue-600">🏥 HealthCare Connect Pro</h1>
+                <h1 class="text-xl font-bold text-blue-600">🏥 Sehat Mitra    </h1>
                 <div class="flex items-center space-x-1">
                     <button onclick="showPatientDashboard()" class="text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" data-translate="start-consultation-nav">
                         🩺 Start
@@ -56,7 +56,7 @@
         <!-- Welcome Screen -->
         <div id="welcome-screen" class="hidden fade-in">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-gray-800 mb-4" data-translate="welcome-title">Welcome to HealthCare Connect Pro</h2>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4" data-translate="welcome-title">Welcome to Sehat Mitra</h2>
                 <p class="text-gray-600 mb-8" data-translate="welcome-subtitle">Your health, our priority. Get medical assistance anytime, anywhere.</p>
             </div>
         </div>
@@ -818,7 +818,7 @@
         // Translation data
         const translations = {
             en: {
-                'welcome-title': 'Welcome to HealthCare Connect Pro',
+                'welcome-title': 'Welcome to Sehat Mitra',
                 'welcome-subtitle': 'Your health, our priority. Get medical assistance anytime, anywhere.',
                 'start-consultation': '🩺 Start Medical Consultation',
                 'register-patient': '📝 Register as Patient',
@@ -1172,7 +1172,7 @@
             };
 
             document.getElementById('patient-name').textContent = currentUser.name;
-            showStatus('Registration successful! Welcome to HealthCare Connect Pro.', 'success');
+            showStatus('Registration successful! Welcome to Sehat Mitra.', 'success');
             setTimeout(() => showPatientDashboard(), 1500);
         }
 
